@@ -10,8 +10,13 @@ type ChartData struct {
 }
 
 type ChartDataSet struct {
-	Label string     `json:"label"`
-	Data  []*float64 `json:"data"`
+	// Item: internal item id (e.g. "milk_price")
+	Item string `json:"item"`
+	// Label: human-readable label (may be replaced by ConvertChartDataLabels)
+	Label string `json:"label"`
+	// YAxisID: id of the y axis to use for this dataset (should match options.scales keys)
+	YAxisID string     `json:"yAxisID"`
+	Data    []*float64 `json:"data"`
 }
 
 func (records PriceRecords) BuildLabels() []string {
@@ -55,8 +60,10 @@ func (records PriceRecords) BuildDatasets(items []string, labels []string) []Cha
 			}
 		}
 		datasets = append(datasets, ChartDataSet{
-			Label: c,
-			Data:  values,
+			Item:    c,
+			Label:   c,
+			YAxisID: c,
+			Data:    values,
 		})
 	}
 	return datasets

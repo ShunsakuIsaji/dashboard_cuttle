@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"html/template"
 	"log"
 	"net/http"
@@ -24,7 +25,12 @@ func main() {
 	GCS_FILE_NAME := os.Getenv("GCS_FILE_NAME")
 
 	// 1) テンプレートを起動時に読む
-	tmpl := template.Must(template.ParseFiles(
+	tmpl := template.Must(template.New("templates").Funcs(template.FuncMap{
+		"toJSON": func(v interface{}) template.JS {
+			b, _ := json.Marshal(v)
+			return template.JS(b)
+		},
+	}).ParseFiles(
 		filepath.Join("templates", "header.gohtml"),
 		filepath.Join("templates", "footer.gohtml"),
 		filepath.Join("templates", "index.gohtml"),

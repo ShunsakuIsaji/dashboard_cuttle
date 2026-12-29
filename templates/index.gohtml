@@ -41,8 +41,8 @@
 <canvas id="priceChart"></canvas>
 
 <script>
-// chart payload is pre-serialized and passed as template.JS to avoid escaping issues
-const chartPayload = {{ .ChartJSON }};
+// chart payload is generated from .ChartData via toJSON func
+const chartPayload = {{ .ChartData | toJSON }};
 const ctx = document.getElementById('priceChart');
 
 new Chart(ctx, {
